@@ -1,0 +1,20 @@
+# Modèles et gros fichiers
+best_model.h5
+*.h5
+*.pkl
+*.joblib
+
+# Dossiers uploads
+static/uploads/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.ipynb_checkpoints/
+
+# Fichiers système
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
