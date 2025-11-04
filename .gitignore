@@ -1,20 +1,35 @@
-# Modèles et gros fichiers
+# Fichiers Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Fichiers de modèle
 best_model.h5
 *.h5
 *.pkl
-*.joblib
 
-# Dossiers uploads
+# Uploads
 static/uploads/
-__pycache__/
-*.pyc
-.env
-.DS_Store
-.ipynb_checkpoints/
 
-# Fichiers système
+# Système
+.DS_Store
 Thumbs.db
-desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
 
 # Logs
 *.log
+logs/
+
+# Fichiers temporaires
+*.tmp
+*.temp

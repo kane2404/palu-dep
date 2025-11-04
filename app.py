@@ -1,8 +1,16 @@
 import os
 import numpy as np
 from flask import Flask, render_template, request, redirect, url_for, flash
-from tensorflow.keras.models import load_model
-from tensorflow.keras.preprocessing.image import load_img, img_to_array
+
+# Essayer d'importer TensorFlow avec gestion d'erreur
+try:
+    from tensorflow.keras.models import load_model
+    from tensorflow.keras.preprocessing.image import load_img, img_to_array
+    TENSORFLOW_AVAILABLE = True
+except ImportError as e:
+    print(f"❌ TensorFlow non disponible: {e}")
+    TENSORFLOW_AVAILABLE = False
+
 import shutil
 
 app = Flask(__name__)
@@ -19,6 +27,10 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 # Fonction pour télécharger automatiquement le modèle
 def download_model():
     """Télécharge le modèle depuis Google Drive si absent"""
+    if not TENSORFLOW_AVAILABLE:
+        print("❌ TensorFlow non disponible, impossible de charger le modèle")
+        return False
+        
     MODEL_PATH = "best_model.h5"
     
     if os.path.exists(MODEL_PATH):
@@ -28,7 +40,7 @@ def download_model():
     print("📥 Téléchargement du modèle depuis Google Drive...")
     try:
         import gdown
-        # Votre lien Google Drive - J'utilise le même que dans votre notebook
+        # Votre lien Google Drive
         url = "https://drive.google.com/uc?id=1G5RtXKhF36Vev1riuHrX9QHWk1vJQ0mO"
         gdown.download(url, MODEL_PATH, quiet=False)
         
@@ -48,16 +60,20 @@ def download_model():
 model = None
 IMG_SIZE = 128
 
-try:
-    if download_model():
-        MODEL_PATH = "best_model.h5"
-        model = load_model(MODEL_PATH)
-        print("✅ Modèle chargé avec succès")
-    else:
-        print("❌ Impossible de charger le modèle")
+if TENSORFLOW_AVAILABLE:
+    try:
+        if download_model():
+            MODEL_PATH = "best_model.h5"
+            model = load_model(MODEL_PATH)
+            print("✅ Modèle chargé avec succès")
+        else:
+            print("❌ Impossible de charger le modèle")
+            model = None
+    except Exception as e:
+        print(f"❌ Erreur chargement modèle: {e}")
         model = None
-except Exception as e:
-    print(f"❌ Erreur chargement modèle: {e}")
+else:
+    print("❌ TensorFlow non disponible - mode démo seulement")
     model = None
 
 def predict_image(image_path):
