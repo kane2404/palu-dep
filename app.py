@@ -8,7 +8,7 @@ try:
     from tensorflow.keras.preprocessing.image import load_img, img_to_array
     TENSORFLOW_AVAILABLE = True
 except ImportError as e:
-    print(f"❌ TensorFlow non disponible: {e}")
+    print(f" TensorFlow non disponible: {e}")
     TENSORFLOW_AVAILABLE = False
 
 import shutil
@@ -28,13 +28,13 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 def download_model():
     """Télécharge le modèle depuis Google Drive si absent"""
     if not TENSORFLOW_AVAILABLE:
-        print("❌ TensorFlow non disponible, impossible de charger le modèle")
+        print(" TensorFlow non disponible, impossible de charger le modèle")
         return False
         
     MODEL_PATH = "best_model.h5"
     
     if os.path.exists(MODEL_PATH):
-        print("✅ Modèle déjà présent")
+        print(" Modèle déjà présent")
         return True
         
     print("📥 Téléchargement du modèle depuis Google Drive...")
@@ -46,14 +46,14 @@ def download_model():
         
         if os.path.exists(MODEL_PATH):
             file_size = os.path.getsize(MODEL_PATH) / (1024 * 1024)  # Taille en MB
-            print(f"✅ Modèle téléchargé avec succès! Taille: {file_size:.2f} MB")
+            print(f" Modèle téléchargé avec succès! Taille: {file_size:.2f} MB")
             return True
         else:
-            print("❌ Échec du téléchargement - fichier non créé")
+            print(" Échec du téléchargement - fichier non créé")
             return False
             
     except Exception as e:
-        print(f"❌ Erreur lors du téléchargement: {e}")
+        print(f" Erreur lors du téléchargement: {e}")
         return False
 
 # Charger le modèle (avec auto-download)
@@ -65,15 +65,15 @@ if TENSORFLOW_AVAILABLE:
         if download_model():
             MODEL_PATH = "best_model.h5"
             model = load_model(MODEL_PATH)
-            print("✅ Modèle chargé avec succès")
+            print(" Modèle chargé avec succès")
         else:
-            print("❌ Impossible de charger le modèle")
+            print(" Impossible de charger le modèle")
             model = None
     except Exception as e:
-        print(f"❌ Erreur chargement modèle: {e}")
+        print(f" Erreur chargement modèle: {e}")
         model = None
 else:
-    print("❌ TensorFlow non disponible - mode démo seulement")
+    print(" TensorFlow non disponible - mode démo seulement")
     model = None
 
 def predict_image(image_path):
@@ -127,7 +127,7 @@ def secure_filename(filename):
 @app.route('/')
 def index():
     if model is None:
-        flash("⚠️ Le service est temporairement indisponible. Le modèle est en cours de chargement.", "warning")
+        flash(" Le service est temporairement indisponible. Le modèle est en cours de chargement.", "warning")
     return render_template('index.html')
 
 @app.route('/predict_single', methods=['POST'])
